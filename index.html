@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BEEN HOUSE Login</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #E4FFF4;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #login-box {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    width: 320px;
+  }
+  #login-box h2 {
+    margin-bottom: 20px;
+    color: #004080;
+    text-align: center;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+  }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+    background-color: #004080;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #003060;
+  }
+  #error-msg {
+    color: red;
+    margin-top: 12px;
+    text-align: center;
+  }
+  /* Hide main content initially */
+  #main-content {
+    display: none;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 40px auto;
+    padding: 20px 30px;
+    color: #333;
+    background-color: #E4FFF4;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  h1 {
+    color: #004080;
+    margin: 0;
+    font-size: 1.6em;
+  }
+  #datetime {
+    color: #004080;
+    font-weight: 600;
+    font-size: 0.9em;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 5px;
+  }
+  #logout-btn {
+    background-color: #e03e3e;
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+  }
+  #logout-btn:hover {
+    background-color: #a82e2e;
+  }
+  h2 {
+    border-bottom: 2px solid #004080;
+    padding-bottom: 6px;
+    margin-top: 30px;
+    font-size: 1.2em;
+  }
+  p, ul {
+    line-height: 1.6;
+    font-size: 1em;
+  }
+  ul {
+    padding-left: 20px;
+  }
+  .section {
+    margin-bottom: 25px;
+  }
+  .signature-block {
+    margin-top: 60px;
+    width: 100%;
+  }
+  .signature-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+  }
+  .signature-table td {
+    vertical-align: top;
+    padding: 8px 10px;
+    font-size: 1.1em;
+  }
+  .signature-space {
+    height: 80px;
+  }
+  .marquee-wrapper {
+    background:#E4FFF4;
+    overflow:hidden;
+    white-space:nowrap;
+    font-weight:600;
+    color:#666;
+    font-size:0.95em;
+    padding:8px 0;
+    border-top:1px solid #ccc;
+    border-bottom:1px solid #ccc;
+    margin-top: 50px;
+  }
+  .marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+  }
+  .marquee span {
+    padding-right: 120px;
+    display: inline-block;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  footer {
+    text-align: center;
+    font-size: 0.95em;
+    color: #666;
+    margin-top: 5px;
+    padding-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div id="login-box" role="main" aria-labelledby="login-title">
+  <h2 id="login-title">BEEN HOUSE Login</h2>
+  <form id="login-form" onsubmit="return checkLogin(event)">
+    <label for="username">Username</label>
+    <input type="text" id="username" autocomplete="username" required />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password" required />
+
+    <button type="submit">Masuk</button>
+    <div id="error-msg" role="alert" aria-live="assertive"></div>
+  </form>
+</div>
+
+<main id="main-content" tabindex="-1" aria-label="Lembar Saham BEEN HOUSE">
+  <header>
+    <h1>BEEN HOUSE PRIVATE INVESTMENT</h1>
+    <div>
+      <div id="datetime" aria-live="polite" aria-atomic="true"></div>
+      <button id="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <h2>LEMBAR SAHAM</h2>
+
+  <div class="section">
+    <h2>1. Identitas Pemegang Saham</h2>
+    <p><strong>Nama:</strong> Aulia Abdul Aziz</p>
+    <p><strong>Alamat:</strong> Seborokrapyak, Kecamatan Banyuurip, Kabupaten Purworejo, Jawa Tengah, Indonesia</p>
+  </div>
+
+  <div class="section">
+    <h2>2. Data Investasi</h2>
+    <p><strong>Jenis Investasi:</strong> Penyertaan Modal Saham</p>
+    <p><strong>Jumlah Investasi:</strong> 90 Per Hari</p>
+    <p><strong>Periode Investasi:</strong> 1 Agustus 2025 - 31 Juli 2029 (4 Tahun)</p>
+    <p><strong>Total Hari Investasi:</strong> 1.460 Hari</p>
+    <p><strong>Total Investasi:</strong> 131.400</p>
+  </div>
+
+  <div class="section">
+    <h2>3. Pemberian Batu Permata</h2>
+    <p><strong>Pemberi:</strong> BEEN HOUSE</p>
+    <p><strong>Penerima:</strong> Aulia Abdul Aziz</p>
+    <p><strong>Nilai Batu Permata:</strong> 28.000</p>
+    <p><strong>Tanggal Pemberian:</strong> 23 Juli 2025</p>
+    <p><em>Batu Permata Diberikan Sebagai Tanda Terima Kasih Dan Penghargaan Atas Kepercayaan Aulia Abdul Aziz Dalam Melakukan Investasi Di BEEN HOUSE. Pemberian Ini Bukan Bagian Dari Investasi Dan Tidak Mengikat Kewajiban Pengembalian Dana.</em></p>
+  </div>
+
+  <div class="section">
+    <h2>4. Kepemilikan Saham</h2>
+    <p><strong>Persentase Kepemilikan Saham:</strong> 13% (Tiga Belas Persen)</p>
+    <p><strong>Hak Pemegang Saham:</strong></p>
+    <ul>
+      <li>Hak Atas Keuntungan Sesuai Kesepakatan</li>
+      <li>Hak Suara Sesuai Proporsi Kepemilikan Saham</li>
+      <li>Hak Lainnya Sesuai Kesepakatan Bersama</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>5. Pernyataan</h2>
+    <p>Dengan Ditandatanganinya Lembar Saham Ini, BEEN HOUSE Mengakui Bahwa Aulia Abdul Aziz Adalah Pemegang Saham Resmi BEEN HOUSE Dengan Kepemilikan Saham Sebesar 13% Berdasarkan Investasi Yang Telah Dilakukan.</p>
+    <p>Pemberian Batu Permata Adalah Hadiah Sebagai Tanda Terima Kasih Dan Bukan Merupakan Bagian Dari Transaksi Investasi Maupun Kewajiban Pengembalian Modal.</p>
+  </div>
+
+  <div class="section">
+    <h2>6. Penutup</h2>
+    <p>Lembar Saham Ini Dibuat Dalam Rangkap Dua Dan Mempunyai Kekuatan Hukum Yang Sama. Masing-Masing Pihak Menyimpan Satu Rangkap Sebagai Bukti Kepemilikan Saham Dan Kesepakatan Bersama.</p>
+    <p><strong>Ditetapkan Di Kantor BEEN HOUSE</strong><br />
+    <strong>Tanggal: 23 JULI 2025</strong></p>
+  </div>
+
+  <div class="signature-block">
+    <table class="signature-table" role="presentation">
+      <tr>
+        <td><strong>BEEN HOUSE</strong></td>
+        <td><strong>Pemegang Saham</strong></td>
+      </tr>
+      <tr>
+        <td>Direktur Utama,</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr class="signature-space">
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>MUBIN</strong></td>
+        <td><strong>AULIA ABDUL AZIZ</strong></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="marquee-wrapper" aria-label="Informasi dokumen">
+    <div class="marquee" aria-hidden="true">
+      <span>Ini Hanya Dokumen Pendukung, Dokumen Asli Bertuliskan Tangan, Bertanda Tangan Kedua Belah Pihak, Bermaterai 10.000, Dan Bersidik Jari Kedua Belah Pihak. </span>
+      <span>Ini Hanya Dokumen Pendukung, Dokumen Asli Bertuliskan Tangan, Bertanda Tangan Kedua Belah Pihak, Bermaterai 10.000, Dan Bersidik Jari Kedua Belah Pihak. </span>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 BEEN HOUSE. Semua Hak Dilindungi.
+  </footer>
+</main>
+
+<script>
+  function checkLogin(event) {
+    event.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    const credentials = {
+      "MUBIN": "MUBIN",
+      "AULIA ABDUL AZIZ": "bangmarko"
+    };
+
+    if (credentials[username] && credentials[username] === password) {
+      document.getElementById('login-box').style.display = 'none';
+      document.getElementById('main-content').style.display = 'block';
+      document.getElementById('main-content').focus();
+      startDateTime();
+    } else {
+      document.getElementById('error-msg').textContent = 'Username atau password salah.';
+    }
+  }
+
+  function startDateTime() {
+    const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+    function updateDateTime() {
+      const now = new Date();
+      const dayName = days[now.getDay()];
+      const date = now.getDate();
+      const monthName = months[now.getMonth()];
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2,'0');
+      const minutes = String(now.getMinutes()).padStart(2,'0');
+      const seconds = String(now.getSeconds()).padStart(2,'0');
+      const formatted = `${dayName}, ${date} ${monthName} ${year} ${hours}:${minutes}:${seconds}`;
+      document.getElementById('datetime').textContent = formatted;
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+  }
+
+  function logout() {
+    document.getElementById('main-content').style.display = 'none';
+    document.getElementById('login-box').style.display = 'block';
+    document.getElementById('login-form').reset();
+    document.getElementById('error-msg').textContent = '';
+    document.getElementById('username').focus();
+  }
+</script>
+
+</body>
+</html>
